@@ -1,0 +1,10 @@
+- hosts: localhost
+  tasks:
+    - name: Stop existing container
+      shell: docker stop my-app || true
+      
+    - name: Remove existing container
+      shell: docker rm my-app || true
+      
+    - name: Run new container
+      shell: docker run -d -p 80:5000 --name my-app my-python-app
